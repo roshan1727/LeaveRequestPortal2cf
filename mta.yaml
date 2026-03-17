@@ -1,0 +1,41 @@
+_schema-version: "3.2"
+ID: sample-app
+version: 0.0.1
+modules:
+  - name: sample-java-app
+    type: java.tomcat
+    path: target/sample-app.war
+    parameters:
+      buildpack: sap_java_buildpack_jakarta
+      disk-quota: 512MB
+      memory: 512MB
+    properties:
+      ENABLE_SECURITY_JAVA_API_V2: true
+      SET_LOGGING_LEVEL: 'ROOT: INFO'
+    requires:
+      - name: sample-app-xsuaa
+      - name: sample-app-destination
+      - name: sample-app-hana
+  - name: sample-ui-app
+    type: html5
+    path: ui
+    parameters:
+      disk-quota: 128MB
+      memory: 128MB
+      buildpack: html5_buildpack
+    requires:
+      - name: sample-app-xsuaa
+resources:
+  - name: sample-app-xsuaa
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json
+  - name: sample-app-destination
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: destination
+      service-plan: lite
+  - name: sample-app-hana
+    type: com.sap.xs.hana-schema

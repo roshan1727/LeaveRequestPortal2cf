@@ -1,0 +1,1 @@
+web: JAVA_OPTS="-Djava.security.egd=file:/dev/./urandom" java -jar target/<your-app>.war
